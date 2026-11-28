@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion. Turn an edited anchor view into a coherent 3D scene with trajectory-guided video editing.">
   <meta property="og:title" content="VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion">
-  <meta property="og:description" content="Explore 3D scene edits, moving comparisons, and the VidEdit3D pipeline.">
+  <meta property="og:description" content="Watch the VidEdit3D demo and explore the 3D editing method.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://2hitee.github.io/VidEdit3D-page/">
-  <meta property="og:image" content="media/hero.jpg?v=8b82199ee294">
+  <meta property="og:image" content="media/hero.jpg?v=6d087429f3c1">
   <title>VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion</title>
   <link rel="canonical" href="https://2hitee.github.io/VidEdit3D-page/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js?v=f873e8a2793c"></script>
+  <link rel="stylesheet" href="style.css?v=e7771bbe79b1">
+  <script defer src="app.js?v=cd86317fe9a3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,11 +39,13 @@
         <a class="pill dark" href="https://arxiv.org/pdf/2610.35756"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v5h4M8 10h5m-5 3h5"/></svg>Paper</a>
         <a class="pill dark" href="https://github.com/2hiTee/VidEdit3D" title="Code repository"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5-5 5 5 5m6-10 5 5-5 5m-2-12-2 14"/></svg>Code</a>
       </div>
-      <figure class="hero-film">
-        <video id="hero-video" muted playsinline loop autoplay preload="metadata" poster="media/hero.jpg?v=8b82199ee294" aria-label="Overview of 22 edited 3D scenes"><source src="media/hero.mp4?v=9831fd246201" type="video/mp4"></video>
-        <figcaption><span>Qualitative results of VidEdit3D.</span><button class="play-control" id="hero-play" type="button" aria-label="Pause overview animation"><span class="control-icon" aria-hidden="true">Ⅱ</span><span class="control-text">Pause</span></button></figcaption>
+      <figure class="hero-film" id="demo">
+        <video id="full-demo" controls playsinline preload="metadata" width="1920" height="1080" poster="media/hero.jpg?v=6d087429f3c1" aria-label="VidEdit3D demo">
+          <source src="media/full-demo.mp4?v=ffdae4fb9384" type="video/mp4">
+          <a href="media/full-demo.mp4?v=ffdae4fb9384">Download the demo video</a>
+        </video>
+        <figcaption class="teaser-caption">VidEdit3D propagates an edit from a single anchor view to a 3D Gaussian scene, supporting object additions, removals, appearance changes, and user-provided references.</figcaption>
       </figure>
-      <p class="teaser-caption">VidEdit3D propagates an edit from a single anchor view to a 3D Gaussian scene, supporting object additions, removals, appearance changes, and user-provided references.</p>
     </section>
 
     <section class="method-section" id="method" aria-labelledby="method-heading"><div class="section-wrap">
@@ -52,35 +54,6 @@
       <figure class="pipeline"><a href="media/pipeline.png" target="_blank" rel="noopener" aria-label="Open the pipeline figure at full resolution"><img src="media/pipeline.png" alt="VidEdit3D pipeline: Trajectory-Guided Rendering organizes source views into video clips, Flow-Aligned Video Editing propagates an anchor edit, and Region-Selective 3DGS Refinement updates target Gaussians." loading="lazy"></a><figcaption>Overview of VidEdit3D. <span><a href="media/pipeline.pdf" target="_blank" rel="noopener">Vector PDF ↗</a></span></figcaption></figure>
       <p class="method-description"><strong>Trajectory-Guided Rendering (TGR)</strong> selects target-supported views and constructs smooth video clips. <strong>Flow-Aligned Video Editing (FAVE)</strong> propagates the anchor edit with a pretrained video diffusion model and Editing Consistency Guidance. <strong>Region-Selective 3DGS Refinement (RS-GS)</strong> transfers the edited frames back into 3D while restricting updates to the target Gaussians.</p>
     </div></section>
-
-    <section class="demo-section section-wrap" id="demo" aria-labelledby="demo-heading">
-      <div class="section-heading"><h2 id="demo-heading">Demo</h2></div>
-      <div class="demo-frame"><video id="full-demo" controls playsinline preload="none" poster="media/hero.jpg?v=8b82199ee294" aria-label="VidEdit3D complete demonstration"><source src="media/full-demo.mp4?v=665fae08755d" type="video/mp4"></video><button class="demo-play" id="demo-play" type="button" hidden><span class="play-disc" aria-hidden="true">▶</span><span>Play demo<small>3 minutes</small></span></button></div>
-    </section>
-
-    <section class="results-section" id="results" aria-labelledby="results-heading">
-      <div class="section-wrap">
-        <div class="section-heading"><h2 id="results-heading">Editing Results</h2><p>Select a case to view the source and edited scenes along the same camera trajectory.</p></div>
-        <div class="case-controls"><div class="filter-group" role="group" aria-label="Filter cases"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Examples</button><button type="button" class="filter" data-filter="scene" aria-pressed="false">Objects & scenes</button><button type="button" class="filter" data-filter="portrait" aria-pressed="false">People</button><button type="button" class="filter" data-filter="reference" aria-pressed="false">User provided</button></div><span class="case-position" id="case-position" aria-live="polite"></span></div>
-        <div class="case-stage" id="case-stage" aria-busy="true">
-          <div class="case-caption"><div><p class="stage-kicker" id="case-category">3D scene editing</p><h3 id="case-prompt">Loading results…</h3></div><div class="case-arrows"><button id="previous-case" class="circle-button" type="button" aria-label="Previous case">←</button><button id="next-case" class="circle-button" type="button" aria-label="Next case">→</button></div></div>
-          <div class="paired-videos"><figure><figcaption>Source</figcaption><video id="source-video" muted playsinline loop preload="metadata" aria-label="Original 3D scene"></video></figure><figure><figcaption class="ours-label">Ours</figcaption><video id="ours-video" muted playsinline loop preload="metadata" aria-label="Edited 3D scene"></video></figure></div>
-          <div class="case-playback"><button class="play-control" id="case-play" type="button" aria-label="Pause case videos"><span class="control-icon" aria-hidden="true">Ⅱ</span><span class="control-text">Pause</span></button><label class="visually-hidden" for="case-scrub">View position</label><input type="range" id="case-scrub" min="0" max="1000" value="0"><span class="view-label">Explore views</span><button id="case-expand" class="expand-button" type="button" aria-label="Expand selected case">Expand <span aria-hidden="true">↗</span></button></div>
-          <figure class="user-reference" id="case-reference" hidden><img id="reference-image" alt="User provided editing reference"><figcaption><span>User provided</span></figcaption></figure>
-        </div>
-        <p id="results-error" hidden role="status">The cases could not be loaded. Please reload the page; the full demo above remains available.</p>
-        <div class="case-grid" id="case-grid" aria-label="Choose an editing result"></div>
-        <noscript><p>Enable JavaScript to browse all editing cases. The full demo above includes the complete results.</p></noscript>
-      </div>
-    </section>
-
-    <section class="comparison-section section-wrap" id="comparisons" aria-labelledby="comparison-heading">
-      <div class="section-heading"><h2 id="comparison-heading">Comparisons</h2><p>Each example shows the source scene, four baselines, and our result.</p></div>
-      <div class="comparison-tabs" id="comparison-tabs" role="group" aria-label="Choose a comparison"></div>
-      <div class="comparison-toolbar"><span>Source · Baseline · Ours</span><button type="button" class="play-control" id="comparison-play" aria-label="Play comparison"><span class="control-icon" aria-hidden="true">▶</span><span class="control-text">Play</span></button></div>
-      <div class="comparison-frame"><video id="comparison-video" controls playsinline muted loop preload="none" aria-label="Video comparison of source, baselines, and VidEdit3D"></video></div>
-    </section>
-
 
     <section class="citation-section section-wrap" id="citation" aria-labelledby="citation-heading">
       <div class="section-heading"><h2 id="citation-heading">Citation</h2><p>If you find this work useful, please consider citing:</p></div>
@@ -96,6 +69,5 @@
     </section>
   </main>
   <footer class="site-footer section-wrap"><a href="#top" class="wordmark" aria-label="Back to top"><img src="media/wordmark.webp" width="150" height="58" alt="VidEdit3D" loading="lazy"></a><a href="mailto:yangyanming@westlake.edu.cn">Contact: yangyanming@westlake.edu.cn</a></footer>
-  <dialog id="case-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">3D editing result</h2><button id="close-dialog" type="button" class="circle-button" aria-label="Close expanded result">×</button></div><div id="dialog-content"></div></dialog>
 </body>
 </html>
