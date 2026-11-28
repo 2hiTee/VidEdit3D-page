@@ -1,11 +1,6 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-const demo = $('full-demo');
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) demo.pause();
-});
 
 $('copy-citation').addEventListener('click', async () => {
   const citation = $('bibtex').textContent;

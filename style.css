@@ -16,7 +16,7 @@ button, input { font: inherit; }
 button { color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
-img, video { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 button:disabled { cursor: default; opacity: .45; }
 [hidden] { display: none !important; }
@@ -35,14 +35,11 @@ sup { font-size: 10px; margin-left: 2px; vertical-align: super; }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 17px; row-gap: 5px; font-size: 13px; line-height: 1.6; margin: 15px auto 0; color: #555; }
 .affiliations span { white-space: nowrap; }
 .corresponding { margin: 7px 0 22px; font-size: 12px; color: var(--muted); }
-.paper-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
+.paper-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .pill { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 22px; background: #333; color: #fff; font-size: 14px; line-height: 1.2; }
 .pill:hover { color: #fff; background: #555; }
 .pill.unavailable, .pill.unavailable:hover { background: #666; cursor: default; }
 .pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.hero-film { margin: 0; }
-.hero-film video { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: #fff; }
-.teaser-caption { margin: 17px auto 0; max-width: 1000px; font-size: 16px; line-height: 1.7; text-align: left; }
 
 .method-section, .citation-section { padding-top: 58px; }
 .section-heading { text-align: center; margin-bottom: 25px; }
@@ -79,7 +76,7 @@ pre { margin: 0; padding: 20px; overflow: auto; font: 13px/1.75 ui-monospace,SFM
   sup { font-size: 9px; }
   .corresponding { font-size: 10px; }
   .pill { font-size: 13px; padding: 10px 20px; }
-  .teaser-caption, .method-intro, .method-description { font-size: 14px; line-height: 1.75; }
+  .method-intro, .method-description { font-size: 14px; line-height: 1.75; }
   .method-section, .citation-section { padding-top: 42px; }
   .section-heading { margin-bottom: 22px; }
   .section-heading h2 { font-size: 26px; }
