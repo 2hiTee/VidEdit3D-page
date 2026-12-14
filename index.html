@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion. Turn an edited anchor view into a coherent 3D scene with trajectory-guided video editing.">
+  <meta property="og:title" content="VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion">
+  <meta property="og:description" content="VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://2hitee.github.io/VidEdit3D-page/">
+  <meta property="og:image" content="https://2hitee.github.io/VidEdit3D-page/media/wordmark.webp">
+  <title>VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion</title>
+  <link rel="canonical" href="https://2hitee.github.io/VidEdit3D-page/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=8d99ce41a0a5">
+  <script defer src="app.js?v=9ae50337543e"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top" aria-labelledby="title">
+      <h1 id="title">VidEdit3D: Flexible 3D Gaussian Editing <br>with Video Diffusion</h1>
+      <div class="authors">
+        <a href="https://2hitee.github.io/">Yanming Yang<sup>1</sup></a>
+        <a href="http://chenxi-song.github.io/">Chenxi Song<sup>1</sup></a>
+        <a href="http://tongzhao1030.github.io/">Tong Zhao<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Juntao_Xu1">Juntao Xu<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Wenhao_Rao1">Wenhao Rao<sup>2</sup></a>
+        <a href="https://buaacyw.github.io/">Yiwen Chen<sup>3</sup></a>
+        <a href="https://wangywust.github.io/">Yiwei Wang<sup>4</sup></a>
+        <a href="https://icoz69.github.io/">Chi Zhang<sup>1,†</sup></a>
+      </div>
+      <p class="affiliations"><span><sup>1</sup> Westlake University</span><span><sup>2</sup> University of Leeds</span><span><sup>3</sup> Nanyang Technological University</span><span><sup>4</sup> University of California, Merced</span></p>
+      <p class="corresponding">† Corresponding author</p>
+      <div class="paper-links" aria-label="Research links">
+        <a class="pill dark" href="https://arxiv.org/abs/2610.35756"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 3 10 14M13 3 5 14m8-5 2-3"/></svg>arXiv</a>
+        <a class="pill dark" href="https://arxiv.org/pdf/2610.35756"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v5h4M8 10h5m-5 3h5"/></svg>Paper</a>
+        <a class="pill dark" href="https://github.com/2hiTee/VidEdit3D" title="Code repository"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5-5 5 5 5m6-10 5 5-5 5m-2-12-2 14"/></svg>Code</a>
+      </div>
+      <img class="overview" src="media/overview.jpg" width="1920" height="1080" alt="VidEdit3D editing results, including sunglasses added to a face, an empty garden table, and a bicycle with an orange frame.">
+    </section>
+
+    <section class="method-section" id="method" aria-labelledby="method-heading"><div class="section-wrap">
+      <div class="section-heading"><h2 id="method-heading">Method</h2></div>
+      <p class="method-intro">VidEdit3D reformulates 3D scene editing as trajectory-based video editing. Starting with a reconstructed scene and a user-edited anchor, it organizes smooth camera paths, propagates the edit across their rendered views, and refines the 3D representation.</p>
+      <figure class="pipeline"><a href="media/pipeline.png" target="_blank" rel="noopener" aria-label="Open the pipeline figure at full resolution"><img src="media/pipeline.png" alt="VidEdit3D pipeline: Trajectory-Guided Rendering organizes source views into video clips, Flow-Aligned Video Editing propagates an anchor edit, and Region-Selective 3DGS Refinement updates target Gaussians." loading="lazy"></a><figcaption>Overview of VidEdit3D. <span><a href="media/pipeline.pdf" target="_blank" rel="noopener">Vector PDF ↗</a></span></figcaption></figure>
+      <p class="method-description"><strong>Trajectory-Guided Rendering (TGR)</strong> selects target-supported views and constructs smooth video clips. <strong>Flow-Aligned Video Editing (FAVE)</strong> propagates the anchor edit with a pretrained video diffusion model and Editing Consistency Guidance. <strong>Region-Selective 3DGS Refinement (RS-GS)</strong> transfers the edited frames back into 3D while restricting updates to the target Gaussians.</p>
+    </div></section>
+
+    <section class="citation-section section-wrap" id="citation" aria-labelledby="citation-heading">
+      <div class="section-heading"><h2 id="citation-heading">Citation</h2><p>If you find this work useful, please consider citing:</p></div>
+      <div class="citation-block"><div class="code-title"><span>BibTeX</span><button type="button" id="copy-citation">Copy citation <span aria-hidden="true">⧉</span></button></div><pre><code id="bibtex">@misc{yang2026videdit3dflexible3dgaussian,
+  title={VidEdit3D: Flexible 3D Gaussian Editing with Video Diffusion},
+  author={Yanming Yang and Chenxi Song and Tong Zhao and Juntao Xu and Wenhao Rao and Yiwen Chen and Yiwei Wang and Chi Zhang},
+  year={2026},
+  eprint={2610.35756},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2610.35756},
+}</code></pre><span id="copy-status" class="visually-hidden" role="status"></span></div>
+    </section>
+  </main>
+  <footer class="site-footer section-wrap"><a href="#top" class="wordmark" aria-label="Back to top"><img src="media/wordmark.webp" width="150" height="58" alt="VidEdit3D" loading="lazy"></a><a href="mailto:yangyanming@westlake.edu.cn">Contact: yangyanming@westlake.edu.cn</a></footer>
+</body>
+</html>
